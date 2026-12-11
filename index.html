@@ -1,41 +1,70 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TI3062-21 | Sistema de Gestión y Documentación Técnica Cloud</title>
+  <title>TI3062-21 | Sistema de Gestión de Seguridad Cloud</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="topbar">
+    <div class="topbar-orb orb-1" aria-hidden="true"></div>
+    <div class="topbar-orb orb-2" aria-hidden="true"></div>
+
     <div class="topbar-inner">
-      <div>
-        <span class="badge">INACAP La Serena · TI3062 · Lista N° 21</span>
-        <h1>Sistema de Gestión de Seguridad en Infraestructura Cloud</h1>
-        <p id="header-subtitle">Proyecto Integrador AWS — Cargando datos...</p>
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="badge-row">
+            <span class="badge-live"><span class="pulse-dot"></span>INACAP La Serena · TI3062 · Lista N° 21</span>
+            <span class="badge-chip">AWS Academy · VPC-21</span>
+          </div>
+          <h1>Sistema de Gestión de Seguridad en Infraestructura Cloud</h1>
+          <p id="header-subtitle">Proyecto Integrador AWS — Cargando datos...</p>
+        </div>
       </div>
+
       <div class="toolbar">
-        <button type="button" class="btn btn-secondary" id="btn-importar">Importar JSON</button>
+        <button type="button" class="btn btn-glass" id="btn-theme" title="Cambiar tema visual">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+          <span id="theme-label">Oscuro</span>
+        </button>
+        <button type="button" class="btn btn-glass" id="btn-importar">Importar JSON</button>
         <input type="file" id="input-importar-json" accept=".json" hidden>
-        <button type="button" class="btn btn-secondary" id="btn-exportar">Exportar JSON</button>
+        <button type="button" class="btn btn-glass" id="btn-exportar">Exportar JSON</button>
         <button type="button" class="btn btn-warning" id="btn-recargar-repo" title="Recarga /data/proyecto-21.json">Restaurar Base</button>
-        <button type="button" class="btn btn-primary" id="btn-generar-pdf">Generar PDF Técnico</button>
+        <button type="button" class="btn btn-primary" id="btn-generar-pdf">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/>
+          </svg>
+          Generar PDF Técnico
+        </button>
       </div>
     </div>
-    <nav class="tabs" id="nav-tabs">
-      <button class="tab active" data-tab="resumen">1. Panel Resumen</button>
-      <button class="tab" data-tab="planificacion">2. Planificación</button>
-      <button class="tab" data-tab="problematica">3. Problemática y Req.</button>
-      <button class="tab" data-tab="cloud">4. Análisis Multicloud</button>
-      <button class="tab" data-tab="nist">5. Controles NIST</button>
-      <button class="tab" data-tab="bitacora">6. Bitácora y Evidencias</button>
-      <button class="tab" data-tab="validacion">7. Validación y Gob. TI</button>
-      <button class="tab" data-tab="documento">8. Vista Previa PDF</button>
-    </nav>
+
+    <div class="nav-shell">
+      <nav class="tabs" id="nav-tabs" aria-label="Módulos del sistema">
+        <button class="tab active" data-tab="resumen">1. Panel Resumen</button>
+        <button class="tab" data-tab="planificacion">2. Planificación</button>
+        <button class="tab" data-tab="problematica">3. Problemática y Req.</button>
+        <button class="tab" data-tab="cloud">4. Análisis Multicloud</button>
+        <button class="tab" data-tab="nist">5. Controles NIST</button>
+        <button class="tab" data-tab="bitacora">6. Bitácora y Evidencias</button>
+        <button class="tab" data-tab="validacion">7. Validación y Gob. TI</button>
+        <button class="tab" data-tab="documento">8. Vista Previa PDF</button>
+      </nav>
+    </div>
   </header>
 
   <main class="container">
-    <div id="toast" class="toast hidden"></div>
+    <div id="toast" class="toast hidden" role="status"></div>
     <section id="view-resumen" class="view active"></section>
     <section id="view-planificacion" class="view"></section>
     <section id="view-problematica" class="view"></section>
@@ -45,6 +74,19 @@
     <section id="view-validacion" class="view"></section>
     <section id="view-documento" class="view"></section>
   </main>
+
+  <!-- VISOR LIGHTBOX PARA EVIDENCIAS -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <strong id="lightbox-caption">Evidencia Técnica</strong>
+        <button type="button" class="btn btn-glass btn-sm" id="lightbox-close">Cerrar ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="Vista ampliada de evidencia">
+      </div>
+    </div>
+  </div>
 
   <script src="js/store.js"></script>
   <script src="js/pdf-generator.js"></script>
